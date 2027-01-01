@@ -60,7 +60,7 @@ async def get_contents(dir_path: str | None = None) -> schemas.ContentsResponse:
             if isdir: details["size"] = "-"
             else: details["size"] = controllers.get_human_readable_size(stats.st_size)
 
-            details["date"] = datetime.datetime.fromtimestamp(stats.st_ctime)     
+            details["date"] = datetime.datetime.fromtimestamp(stats.st_ctime)
 
             contents[os.path.join(dir_path, fn.lstrip("/\\"))] = details # key is the relative path
         data["contents"] = contents
@@ -154,7 +154,7 @@ async def upload_files(dir_path: str, files: list[UploadFile]) -> schemas.BaseRe
         for file in files:
             file_path = os.path.join(abs_dir_path, file.filename.lstrip("/\\")) # real path
 
-            file_path = await asyncio.to_thread(controllers.save_file, file_path, file.file)
+            file_path = await asyncio.to_thread(controllers.save_file, file.filename, file_path, file.file)
 
             file_count += 1
             total_size += os.path.getsize(file_path)

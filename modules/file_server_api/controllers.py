@@ -56,12 +56,12 @@ def run_fast_scandir(query: str, contents: dict, current_dir: str, root_dir: str
     return subfolders
 
 
-def save_file(file_path: str, file: typing.BinaryIO) -> str:
+def save_file(filename: str, file_path: str, file: typing.BinaryIO) -> str:
     i = 2
     temp = file_path[:]
     while os.path.exists(temp):
-        if "." in file_path:
-            temp = f"_{i}.".join(file_path.rsplit(".", maxsplit=2))
+        if "." in filename:
+            temp = f"_{i}.".join(file_path.rsplit(".", maxsplit=1))
         else:
             temp = f"{file_path}_{i}"
         
