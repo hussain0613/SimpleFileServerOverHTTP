@@ -30,7 +30,7 @@ function create_row(path, content){
     td2.classList.add("text_center_align")
 
     let td3 = document.createElement("td")
-    td3.innerHTML = content["date"]? content["date"]:"-"
+    td3.innerHTML = content["date"]? new Date(content["date"]).toLocaleString():"-"
     td3.classList.add("text_center_align")
 
 

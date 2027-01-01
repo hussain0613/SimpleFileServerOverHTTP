@@ -34,7 +34,7 @@ def run_fast_scandir(query: str, contents: dict, current_dir: str, root_dir: str
                 dets = {}
                 dets["name"] = f.name
                 stats = os.stat(f.path)
-                dets["date"] = datetime.datetime.fromtimestamp(stats.st_ctime)
+                dets["date"] = datetime.datetime.fromtimestamp(stats.st_ctime, tz=datetime.UTC)
                 rel_path = f.path[len(root_dir.rstrip("/\\")):] # relative to root_directory
                 dets["directory"] = os.path.dirname(rel_path)
                 contents[rel_path] = dets

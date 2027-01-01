@@ -60,9 +60,10 @@ async def get_contents(dir_path: str | None = None) -> schemas.ContentsResponse:
             if isdir: details["size"] = "-"
             else: details["size"] = controllers.get_human_readable_size(stats.st_size)
 
-            details["date"] = datetime.datetime.fromtimestamp(stats.st_ctime)
+            details["date"] = datetime.datetime.fromtimestamp(stats.st_ctime, tz=datetime.UTC)
 
             contents[os.path.join(dir_path, fn.lstrip("/\\"))] = details # key is the relative path
+        contents = dict(sorted(contents.items()))
         data["contents"] = contents
         resp = {"status": "success", "details": "Fetched all contents of the given directory."}
         resp["data"] = data
@@ -92,7 +93,8 @@ async def download_file(path: str) -> FileResponse:
     try:
         return FileResponse(
             path=real_path,
-            filename=filename
+            filename=filename,
+            content_disposition_type="inline"
         )
     except PermissionError as err:
         return {"status": "failed", "details": "Permission denied!"}
@@ -122,7 +124,7 @@ async def search(query: str, dir_path: str) -> schemas.ContentsResponse:
     try:
         await asyncio.to_thread(controllers.run_fast_scandir, query, contents, search_dir, root_dir.rstrip("/\\"))
         # controllers.run_fast_scandir(query, contents, search_dir, root_dir.rstrip("/\\"))
-        
+        contents = dict(sorted(contents.items()))
         data["contents"] = contents
         resp = {"status": "success", "details": f"fetched search result for '{query}'. *note: the search result might not show all the files matching the query"}
         resp["data"] = data
