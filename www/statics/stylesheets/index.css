@@ -1,6 +1,28 @@
+#menu {
+    margin: 0 1.2em 1em;
+    display: flex;
+    justify-content: space-between;
+    height: 1.8em;
+    border-bottom: 1px solid black;
+    padding-bottom: 0.3em;
+}
+
+#search_form {
+    display: inline-block;
+}
+
+#msg_outer_div{
+    margin: 0 1.2em;
+}
+
 #contents_table{
     width: 100%;
     border-collapse: collapse;
+}
+
+.clickable-text:hover {
+    color:#333;
+    cursor: pointer;
 }
 
 .content_icon{
@@ -36,7 +58,7 @@ a, a:hover, a:active, a:visited{
 }
 
 #body{
-    padding: 20px;
+    padding: 1.2em;
 }
 
 .text_left_align{

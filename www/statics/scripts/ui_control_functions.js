@@ -5,7 +5,7 @@ function create_row(path, content){
     let img = document.createElement("img")
     img.classList.add("content_icon")
     if(content["is_directory"] == true){
-        img.src = "/statics/res/folder.svg"
+            img.src = "/statics/res/folder.svg"
     }else {
         img.src = "/statics/res/download-file.svg"
     }
@@ -135,8 +135,7 @@ function create_folder_div_display_toggle_wraper(){
 let message_count = 0
 
 function add_msg(msg_string){
-    document.getElementById("msg_div_display_toggle_btn").innerText = "Hide Messages"
-    document.getElementById("msg_div").style.display = "block"
+    toggle_msg_div_display('show')
 
     message_count += 1
 
@@ -149,24 +148,35 @@ function add_msg(msg_string){
 }
 
 function update_msg(msg_serial, msg_string){
-    document.getElementById("msg_div_display_toggle_btn").innerText = "Hide Messages"
-    document.getElementById("msg_div").style.display = "block"
+    toggle_msg_div_display('show')
     
     let msg_li = document.getElementById("msg_"+msg_serial)
     msg_li.innerHTML = "[" +(new Date()).toLocaleString() + "] \t" + msg_string
 }
 
 
-function toggle_msg_div_display(){
-    let msg_div_display_toggle_btn = document.getElementById("msg_div_display_toggle_btn")
+function toggle_colex_icon(elem_id, action, default_icon = '‹'){
+    target_span = document.getElementById(elem_id)
+    if(target_span.innerText == '‹' || action == 'expand'){
+        target_span.innerText = '›'
+    }else if (target_span.innerText == '›' || action == 'collapse'){
+        target_span.innerText = '‹'
+    }else{
+        console.log("going with default", default_icon)
+        target_span.innerText = default_icon
+    }
+}
+
+function toggle_msg_div_display(action = null){
     let msg_div = document.getElementById("msg_div")
-    if(msg_div.style.display == "none"){
+    let colex_action = action == 'show'? 'expand' : action;
+
+    toggle_colex_icon("msg_colex_icon", colex_action)
+    if(msg_div.style.display == "none" || action == 'show'){
         msg_div.style.display = "block"
-        msg_div_display_toggle_btn.innerText = "Hide Messages"
     }
     else {
         msg_div.style.display = "none"
-        msg_div_display_toggle_btn.innerText = "Show Messages"
     }
 }
 
