@@ -14,6 +14,7 @@ class ContentsResponseContent(BaseModel):
     is_directory: bool
     size: str
     date: datetime
+    directory: str | None = None
 
 
 class ContentResponseData(BaseModel):
