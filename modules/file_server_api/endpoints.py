@@ -7,8 +7,9 @@ from fastapi.responses import FileResponse
 
 from settings import settings
 
-import modules.file_server_api.schemas as schemas
 import modules.file_server_api.controllers as controllers
+import modules.file_server_api.dependencies as dependencies
+import modules.file_server_api.schemas as schemas
 
 
 async def get_settings() -> schemas.SettingsResponse:
@@ -156,6 +157,7 @@ async def upload_files(dir_path: str, files: list[UploadFile]) -> schemas.BaseRe
         for file in files:
             file_path = os.path.join(abs_dir_path, file.filename.lstrip("/\\")) # real path
 
+            await dependencies.restrict_access(path=os.path.join(dir_path, file.filename.lstrip("/\\")))
             file_path = await asyncio.to_thread(controllers.save_file, file.filename, file_path, file.file)
 
             file_count += 1
@@ -187,6 +189,8 @@ async def create_directory(new_dir_name: str, dir_path: str) -> schemas.BaseResp
 
     if not os.path.isdir(real_dir_path):
         return {"status": "failed", "details": "Not in a directory"}
+
+    await dependencies.restrict_access(dir_path=os.path.join(dir_path, new_dir_name.lstrip("/\\")))
 
     try:
         i: int = 2

@@ -1,8 +1,9 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
+import modules.file_server_api.dependencies as dependencies
 import modules.file_server_api.endpoints as endpoints
 
-router = APIRouter(prefix="/api", tags=["file-server-api"])
+router = APIRouter(prefix="/api", tags=["file-server-api"], dependencies=[Depends(dependencies.restrict_access_request)])
 
 
 router.add_api_route(
