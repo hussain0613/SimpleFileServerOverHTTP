@@ -4,8 +4,13 @@ function create_row(path, content){
 
     let img = document.createElement("img")
     img.classList.add("content_icon")
+
     if(content["is_directory"] == true){
+        if(content["name"] === "Parent Directory"){
+            img.src = "/statics/res/parent-folder.svg"
+        }else{
             img.src = "/statics/res/folder.svg"
+        }
     }else {
         img.src = "/statics/res/download-file.svg"
     }
