@@ -74,7 +74,7 @@ async def get_contents(dir_path: str | None = None) -> schemas.ContentsResponse:
 
 
 
-async def download_file(path: str) -> FileResponse:
+async def download_file(path: str, is_attachment: bool = False) -> FileResponse:
     root_dir = settings.shared_directory # real path of root_directory
     
     relative_path = path
@@ -95,7 +95,7 @@ async def download_file(path: str) -> FileResponse:
         return FileResponse(
             path=real_path,
             filename=filename,
-            content_disposition_type="inline"
+            content_disposition_type="inline" if not is_attachment else "attachment"
         )
     except PermissionError as err:
         return {"status": "failed", "details": "Permission denied!"}

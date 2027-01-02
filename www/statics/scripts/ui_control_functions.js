@@ -49,7 +49,7 @@ function create_row(path, content){
         }
 
         let aa = document.createElement("a")
-        aa.href = "/api/download?path=" + path
+        aa.href = "/api/download?path=" + path + "&is_attachment=true"
         aa.appendChild(download_icon)
 
         td4.appendChild(aa)
